@@ -6,10 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a GitOps demonstration repository for database CI/CD using Bytebase and GitHub Actions with GitHub Flow. The repository shows how to integrate database schema changes with application deployment pipelines.
 
+The state-based (declarative) workflow lives in `adela-bytebase/example-gitops-state-based-flow`. Do not add schema files or declarative workflows here.
+
 ## Repository Structure
 
 - `migrations-semver/`: Contains SQL migration files following semantic versioning naming convention (e.g., `1.0.0_init.sql`, `1.1.1_comment.sql`)
-- `schema/`: Contains base database schema definitions
 - `.github/workflows/`: GitHub Actions workflows for CI/CD pipeline
 
 ## Migration File Naming
@@ -43,13 +44,6 @@ Both workflows use these environment variables:
 - `BYTEBASE_PROJECT`: Target Bytebase project
 - `BYTEBASE_TARGETS`: Comma-separated list of database targets
 - `FILE_PATTERN`: Glob pattern for migration files (`migrations-semver/*.sql`)
-
-## Database Schema
-
-The schema includes:
-- Employee management system with tables: `employee`, `department`, `dept_manager`, `dept_emp`, `title`, `salary`
-- Audit logging system with trigger-based change tracking
-- Views for current department assignments
 
 ## Development Workflow
 
